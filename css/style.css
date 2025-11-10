@@ -1,0 +1,533 @@
+/* 像素风格字体 */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Press Start 2P', cursive;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* 屏幕切换 */
+.screen {
+    display: none;
+    width: 100%;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.screen.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 主菜单样式 */
+.menu-container {
+    text-align: center;
+    padding: 2rem;
+}
+
+.game-title {
+    font-size: 3rem;
+    color: #ff4757;
+    text-shadow: 
+        4px 4px 0px #000,
+        6px 6px 0px rgba(0, 0, 0, 0.5);
+    margin-bottom: 1rem;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.game-subtitle {
+    font-size: 1rem;
+    color: #ffa502;
+    margin-bottom: 3rem;
+    letter-spacing: 0.2em;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+/* 像素按钮样式 */
+.pixel-button {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.8rem;
+    padding: 1rem 2rem;
+    background: #4a4a6a;
+    color: #fff;
+    border: 4px solid #fff;
+    cursor: pointer;
+    position: relative;
+    text-transform: uppercase;
+    transition: all 0.1s;
+    box-shadow: 
+        0 4px 0 #2a2a4a,
+        0 6px 0 #1a1a2a;
+}
+
+.pixel-button:hover {
+    background: #5a5a7a;
+    transform: translateY(2px);
+    box-shadow: 
+        0 2px 0 #2a2a4a,
+        0 4px 0 #1a1a2a;
+}
+
+.pixel-button:active {
+    transform: translateY(4px);
+    box-shadow: 
+        0 0 0 #2a2a4a,
+        0 0 0 #1a1a2a;
+}
+
+.pixel-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 规则说明 */
+.rules-container {
+    max-width: 800px;
+    padding: 2rem;
+    background: rgba(0, 0, 0, 0.8);
+    border: 4px solid #fff;
+    box-shadow: 0 0 20px rgba(255, 71, 87, 0.5);
+}
+
+.rules-container h2 {
+    font-size: 1.5rem;
+    color: #ff4757;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.rules-content {
+    font-size: 0.7rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    text-align: left;
+}
+
+.rules-content p {
+    margin-bottom: 1rem;
+}
+
+.rules-content ul {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.rules-content li {
+    margin-bottom: 0.5rem;
+}
+
+/* 游戏界面 */
+.game-container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 1rem;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 1rem;
+    height: 100vh;
+}
+
+/* 对手区域 */
+.opponent-area {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.character-info {
+    text-align: center;
+}
+
+.character-name {
+    font-size: 1.2rem;
+    color: #ff4757;
+    margin-bottom: 0.5rem;
+}
+
+.health-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.health-label {
+    font-size: 0.6rem;
+    color: #ffa502;
+}
+
+.health-hearts {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.heart {
+    font-size: 1.5rem;
+    transition: opacity 0.3s;
+}
+
+.heart.lost {
+    opacity: 0.3;
+    filter: grayscale(100%);
+}
+
+/* 中央区域：左轮手枪 */
+.center-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    flex: 1;
+    min-height: 0;
+}
+
+/* 3D画布容器 */
+.revolver-3d-container {
+    width: 100%;
+    max-width: 800px;
+    height: 500px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.3);
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#revolver-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.revolver-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.revolver-title {
+    font-size: 1rem;
+    color: #ffa502;
+    margin-bottom: 1rem;
+}
+
+.chambers {
+    display: flex;
+    gap: 0.5rem;
+    position: relative;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.5);
+    border: 3px solid #fff;
+    border-radius: 10px;
+}
+
+.chamber {
+    width: 60px;
+    height: 60px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.chamber-inner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: #2a2a4a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.chamber.active .chamber-inner {
+    background: #ffa502;
+    box-shadow: 0 0 15px #ffa502;
+    animation: glow 1s ease-in-out infinite;
+}
+
+.chamber.revealed .chamber-inner {
+    border-color: #ff4757;
+}
+
+.chamber.live .chamber-inner::after {
+    content: '💥';
+    font-size: 1.5rem;
+}
+
+.chamber.blank .chamber-inner::after {
+    content: '○';
+    color: #4a4a6a;
+    font-size: 1.5rem;
+}
+
+.chamber-label {
+    font-size: 0.5rem;
+    margin-top: 0.3rem;
+    color: #aaa;
+}
+
+.current-chamber-indicator {
+    font-size: 2rem;
+    color: #ff4757;
+    margin-top: 0.5rem;
+    animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 15px #ffa502; }
+    50% { box-shadow: 0 0 25px #ffa502, 0 0 35px #ffa502; }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* 回合提示 */
+.turn-indicator {
+    padding: 1rem 2rem;
+    background: rgba(255, 71, 87, 0.2);
+    border: 3px solid #ff4757;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.turn-text {
+    color: #ff4757;
+}
+
+/* 玩家区域 */
+.player-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.action-btn {
+    font-size: 0.7rem;
+    padding: 0.8rem 1.5rem;
+}
+
+/* 道具栏 */
+.items-section {
+    width: 100%;
+    max-width: 600px;
+}
+
+.items-title {
+    font-size: 0.7rem;
+    color: #ffa502;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+}
+
+.item-slot {
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid #fff;
+    padding: 0.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.item-slot:hover:not(.disabled) {
+    background: rgba(255, 71, 87, 0.3);
+    border-color: #ff4757;
+    transform: scale(1.1);
+}
+
+.item-slot.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.item-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.3rem;
+}
+
+.item-name {
+    font-size: 0.5rem;
+    color: #aaa;
+    margin-bottom: 0.2rem;
+}
+
+.item-count {
+    font-size: 0.6rem;
+    color: #ffa502;
+    position: absolute;
+    top: 0.2rem;
+    right: 0.2rem;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 0.1rem 0.3rem;
+    border-radius: 3px;
+}
+
+/* 消息提示 */
+.message-area {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.9);
+    border: 3px solid #ff4757;
+    padding: 1rem 2rem;
+    font-size: 0.7rem;
+    color: #ff4757;
+    z-index: 1000;
+    display: none;
+    animation: slideDown 0.3s ease-out;
+}
+
+.message-area.show {
+    display: block;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* 游戏结束界面 */
+.game-over-container {
+    text-align: center;
+    padding: 2rem;
+    background: rgba(0, 0, 0, 0.9);
+    border: 4px solid #ff4757;
+    box-shadow: 0 0 30px rgba(255, 71, 87, 0.5);
+}
+
+.game-over-container h2 {
+    font-size: 2rem;
+    color: #ff4757;
+    margin-bottom: 1rem;
+}
+
+.game-over-container p {
+    font-size: 0.8rem;
+    margin-bottom: 2rem;
+    line-height: 1.8;
+}
+
+.game-over-container .pixel-button {
+    margin: 0.5rem;
+}
+
+/* 旋转动画 */
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.chambers.rotating {
+    animation: rotate 0.5s ease-in-out;
+}
+
+/* 射击效果 */
+@keyframes shoot {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.chamber.shooting .chamber-inner {
+    animation: shoot 0.3s ease-in-out;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .game-title {
+        font-size: 2rem;
+    }
+    
+    .revolver-3d-container {
+        height: 300px;
+        max-width: 100%;
+    }
+    
+    .chambers {
+        gap: 0.3rem;
+        padding: 0.5rem;
+    }
+    
+    .chamber {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .chamber-inner {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .items-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .revolver-3d-container {
+        height: 250px;
+    }
+}
+
